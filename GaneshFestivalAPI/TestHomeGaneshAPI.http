@@ -1,0 +1,35 @@
+### Test Home Ganesh API Endpoint
+
+# Get all home Ganesh mandals
+GET {{BaseUrl}}/api/public/mandals/homeganesh?page=1&pageSize=10
+Content-Type: application/json
+
+###
+
+# Get all home Ganesh mandals with custom page size
+GET {{BaseUrl}}/api/public/mandals/homeganesh?page=1&pageSize=5
+Content-Type: application/json
+
+###
+
+# Test pagination
+GET {{BaseUrl}}/api/public/mandals/homeganesh?page=2&pageSize=3
+Content-Type: application/json
+
+###
+
+# Test search functionality
+GET {{BaseUrl}}/api/public/mandals/homeganesh?search=ganesh&page=1&pageSize=10
+Content-Type: application/json
+
+###
+
+# Test area filtering
+GET {{BaseUrl}}/api/public/mandals/homeganesh?area=downtown&page=1&pageSize=10
+Content-Type: application/json
+
+###
+
+# Test combined search and area filtering
+GET {{BaseUrl}}/api/public/mandals/homeganesh?search=mandal&area=city&page=1&pageSize=10
+Content-Type: application/json 

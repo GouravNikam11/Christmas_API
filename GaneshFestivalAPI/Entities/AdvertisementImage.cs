@@ -1,0 +1,23 @@
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace GaneshFestivalAPI.Entities;
+
+public class AdvertisementImage
+{
+    [Key]
+    public int ImageId { get; set; }
+    
+    [Required]
+    public int AdvertisementId { get; set; }
+    
+    [Required]
+    [MaxLength(500)]
+    public string ImagePath { get; set; } = string.Empty;
+    
+    public DateTime UploadedDate { get; set; } = DateTime.UtcNow;
+    
+    // Navigation property
+    [ForeignKey("AdvertisementId")]
+    public virtual Advertisement Advertisement { get; set; } = null!;
+} 

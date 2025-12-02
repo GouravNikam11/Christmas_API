@@ -1,0 +1,52 @@
+### Test Contact Form API
+
+# Send Contact Form Email
+POST {{BaseUrl}}/api/contact/send
+Content-Type: application/json
+
+{
+  "fullName": "John Doe",
+  "email": "john.doe@example.com",
+  "contactNumber": "+91-9876543210",
+  "address": "123 Main Street, Mumbai, Maharashtra 400001",
+  "message": "Hello! I would like to know more about the Ganesh Festival events. Can you please provide information about upcoming celebrations and how to participate?"
+}
+
+###
+
+# Test with missing required fields
+POST {{BaseUrl}}/api/contact/send
+Content-Type: application/json
+
+{
+  "fullName": "Jane Smith",
+  "email": "jane.smith@example.com"
+}
+
+###
+
+# Test with invalid email format
+POST {{BaseUrl}}/api/contact/send
+Content-Type: application/json
+
+{
+  "fullName": "Test User",
+  "email": "invalid-email",
+  "contactNumber": "+91-1234567890",
+  "address": "Test Address",
+  "message": "This is a test message with invalid email format."
+}
+
+###
+
+# Test with very short message
+POST {{BaseUrl}}/api/contact/send
+Content-Type: application/json
+
+{
+  "fullName": "Short Message User",
+  "email": "short@example.com",
+  "contactNumber": "+91-1111111111",
+  "address": "Test Address",
+  "message": "Hi"
+} 
